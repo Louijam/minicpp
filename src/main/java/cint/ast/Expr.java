@@ -1,3 +1,3 @@
 package cint.ast;
 
-public class Expr {}
+public sealed interface Expr permits IntLiteral, BinaryExpr {}

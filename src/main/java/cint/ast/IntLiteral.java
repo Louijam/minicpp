@@ -1,3 +1,3 @@
 package cint.ast;
 
-public class IntLiteral {}
+public record IntLiteral(int value) implements Expr {}
