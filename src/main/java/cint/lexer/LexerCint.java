@@ -27,10 +27,19 @@ public class LexerCint {
         if (!isAtEnd()) {
             char c = advance();
 
-            if (Character.isDigit(c)){
-              String lexeme=c+readWhile(Character::isDigit);
-              return Token.from(INT, lexeme);
+            if (Character.isDigit(c)) {
+                String lexeme = c + readWhile(Character::isDigit);
+                return Token.from(INT, lexeme);
             }
+
+            return switch (c) {
+                case '(' -> new Token(TokenKind.LPAREN, "(");
+                case '+' -> new Token(TokenKind.PLUS, "+");
+                case '-' -> new Token(TokenKind.MINUS, "-");
+                case ')' -> new Token(RPAREN, ")");
+
+                default -> throw new RuntimeException("unexpected character");
+            };
         }
 
         return Token.from(EOF);
@@ -60,12 +69,12 @@ public class LexerCint {
         while (!isAtEnd()) {
 
             if (Character.isWhitespace(peek())) {
-              readWhile(Character::isWhitespace);
-            }else if(peek()=='/'&&peek(1)=='/'){
-              readWhile(c->c!='\n');
+                readWhile(Character::isWhitespace);
+            } else if (peek() == '/' && peek(1) == '/') {
+                readWhile(c -> c != '\n');
 
-            }else{
-              break;
+            } else {
+                break;
             }
         }
 
