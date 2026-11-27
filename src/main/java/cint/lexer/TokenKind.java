@@ -1,3 +1,11 @@
 package cint.lexer;
 
-public class TokenKind {}
+public enum TokenKind {
+    PLUS,
+    MINUS,
+    LPAREN,
+    RPAREN,
+    SEMI,
+    INT,
+    EOF
+}

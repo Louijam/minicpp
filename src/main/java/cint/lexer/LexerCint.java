@@ -1,3 +1,80 @@
 package cint.lexer;
 
-public class LexerCint {}
+import static cint.lexer.TokenKind.*;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+
+public class LexerCint {
+    protected String source;
+    protected int current;
+
+    public List<Token> scan(String input) {
+        source = input;
+        current = 0;
+        List<Token> tokens = new ArrayList<>();
+
+        do tokens.add(nextToken());
+        while (tokens.getLast().kind() != EOF);
+
+        return tokens;
+    }
+
+    protected Token nextToken() {
+        skipIrrelevant();
+
+        if (!isAtEnd()) {
+            char c = advance();
+
+            if (Character.isDigit(c)){
+              String lexeme=c+readWhile(Character::isDigit);
+              return Token.from(INT, lexeme);
+            }
+        }
+
+        return Token.from(EOF);
+    }
+
+    protected boolean isAtEnd() {
+        return current >= source.length();
+    }
+
+    protected char peek() {
+        return peek(0);
+    }
+
+    protected char peek(int position) {
+
+        if (position < 0 || current + position >= source.length()) return '\0';
+        return source.charAt(current + position);
+    }
+
+    protected char advance() {
+        return isAtEnd() ? '\0' : source.charAt(current++);
+    }
+
+    protected boolean skipIrrelevant() {
+        int start = current;
+
+        while (!isAtEnd()) {
+
+            if (Character.isWhitespace(peek())) {
+              readWhile(Character::isWhitespace);
+            }else if(peek()=='/'&&peek(1)=='/'){
+              readWhile(c->c!='\n');
+
+            }else{
+              break;
+            }
+        }
+
+        return current > start;
+    }
+
+    protected String readWhile(Predicate<Character> pred) {
+        StringBuilder sb = new StringBuilder();
+        while (!isAtEnd() && pred.test(peek())) sb.append(advance());
+        return sb.toString();
+    }
+}
