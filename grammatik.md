@@ -9,8 +9,8 @@ Ausdrücke dürfen geklammert sein
 Nicht geklammerte Ausdrücke werden von links nach rechts gruppiert
 
 ## Grammatik
-<expr>  ::= <expr> + <factor> | <expr> - <factor> | <factor>
-<factor> ::= INT | ( <expr> )
+- <expr>  ::= <expr> + <factor> | <expr> - <factor> | <factor>
+- <factor> ::= INT | ( <expr> )
 
 ## Lexer-Spezifikationen (Tokens, Schlüsselwörter, Symbole)
 
