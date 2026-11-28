@@ -1,4 +1,4 @@
-# Konkrete Syntax für C-Int
+l# Konkrete Syntax für C-Int
 
 ## Anforderungen
 Whitspaces sind erlaubt, werden aber übersprungen
@@ -9,7 +9,8 @@ Ausdrücke dürfen geklammert sein
 Nicht geklammerte Ausdrücke werden von links nach rechts gruppiert
 
 ## Grammatik
-- `<expr>` ::= `<expr>` + `<factor>` | `<expr>` - `<factor>` | `<factor>`
+- `<expr>` ::= `<factor>` `<expr'>`
+- `<expr'>` ::= + `<factor>` `<expr'>` | - `<factor>` `<expr'>` | `ε`
 - `<factor>` ::= INT | ( `<expr>` )
 
 ## Lexer-Spezifikationen (Tokens, Schlüsselwörter, Symbole)
