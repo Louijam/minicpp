@@ -9,9 +9,17 @@ Ausdrücke dürfen geklammert sein
 Nicht geklammerte Ausdrücke werden von links nach rechts gruppiert
 
 ## Grammatik
-- `<expr>` ::= `<factor>` `<expr'>`
-- `<expr'>` ::= + `<factor>` `<expr'>` | - `<factor>` `<expr'>` | `ε`
-- `<factor>` ::= INT | ( `<expr>` )
+grammar Cint
+
+programm ::= expr EOF
+
+- expr ::= factor (OP factor)*
+- factor ::= NUMBER | '(' expr ')'
+
+- OP ::= '+'|'-'
+- NUMBER ::= [0-9]+
+
+- WS ::= [\t\n\r]+ -> skip
 
 ## Lexer-Spezifikationen (Tokens, Schlüsselwörter, Symbole)
 
