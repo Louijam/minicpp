@@ -1,4 +1,3 @@
 package cint.ast;
 
-public record SubExpr(Expr left, Expr right) implements Expr{
-}
+public record SubExpr(Expr left, Expr right) implements Expr {}
