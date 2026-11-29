@@ -1,6 +1,6 @@
 package cint.lexer;
 
-import static cint.lexer.TokenKind.*;
+import static cint.lexer.Token.TokenKind.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,9 +33,9 @@ public class LexerCint {
             }
 
             return switch (c) {
-                case '(' -> new Token(TokenKind.LPAREN, "(");
-                case '+' -> new Token(TokenKind.PLUS, "+");
-                case '-' -> new Token(TokenKind.MINUS, "-");
+                case '(' -> new Token(Token.TokenKind.LPAREN, "(");
+                case '+' -> new Token(Token.TokenKind.PLUS, "+");
+                case '-' -> new Token(Token.TokenKind.MINUS, "-");
                 case ')' -> new Token(RPAREN, ")");
 
                 default -> throw new RuntimeException("unexpected character");
