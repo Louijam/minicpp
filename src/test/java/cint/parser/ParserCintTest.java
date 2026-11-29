@@ -1,20 +1,19 @@
-
 package cint.parser;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 import cint.ast.AddExpr;
-import cint.ast.SubExpr;
 import cint.ast.Expr;
 import cint.ast.IntLiteral;
+import cint.ast.SubExpr;
 import cint.lexer.LexerCint;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class ParserCintTest {
 
     private Expr parse(String input) {
         LexerCint lexer = new LexerCint();
-        return new ParserCint(lexer.scan(input)).parse();
+        return new ParserCint().parse(lexer.scan(input));
     }
 
     // Integer
@@ -99,31 +98,26 @@ class ParserCintTest {
 
     @Test
     void rejectMissingOperand() {
-        assertThrows(RuntimeException.class,
-                () -> parse("1 +"));
+        assertThrows(RuntimeException.class, () -> parse("1 +"));
     }
 
     @Test
     void rejectMissingClosingParenthesis() {
-        assertThrows(RuntimeException.class,
-                () -> parse("(1 + 2"));
+        assertThrows(RuntimeException.class, () -> parse("(1 + 2"));
     }
 
     @Test
     void rejectUnexpectedToken() {
-        assertThrows(RuntimeException.class,
-                () -> parse("1 2"));
+        assertThrows(RuntimeException.class, () -> parse("1 2"));
     }
 
     @Test
     void rejectEmptyParentheses() {
-        assertThrows(RuntimeException.class,
-                () -> parse("()"));
+        assertThrows(RuntimeException.class, () -> parse("()"));
     }
 
     @Test
     void rejectInvalidCharacter() {
-        assertThrows(RuntimeException.class,
-                () -> parse("1 + a"));
+        assertThrows(RuntimeException.class, () -> parse("1 + a"));
     }
 }
