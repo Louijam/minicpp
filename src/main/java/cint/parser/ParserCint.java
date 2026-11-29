@@ -1,21 +1,18 @@
-
 package cint.parser;
 
 import cint.ast.AddExpr;
-import cint.ast.SubExpr;
 import cint.ast.Expr;
 import cint.ast.IntLiteral;
+import cint.ast.SubExpr;
 import cint.lexer.Token;
-
 import java.util.List;
 
 public class ParserCint {
 
     private int current;
-    private final List<Token> tokens;
+    private List<Token> tokens;
 
-    public ParserCint(List<Token> tokens) {
-        this.tokens = tokens;
+    public ParserCint() {
         current = 0;
     }
 
@@ -47,7 +44,8 @@ public class ParserCint {
         throw new RuntimeException("Unexpected token: " + peek());
     }
 
-    public Expr parse() {
+    public Expr parse(List<Token> tokens) {
+        this.tokens = tokens;
         Expr expr = parseExpr();
 
         if (isAtEnd()) {
@@ -60,8 +58,7 @@ public class ParserCint {
     private Expr parseExpr() {
         Expr left = parseFactor();
 
-        while (check(Token.TokenKind.PLUS)
-                || check(Token.TokenKind.MINUS)) {
+        while (check(Token.TokenKind.PLUS) || check(Token.TokenKind.MINUS)) {
 
             Token operator = advance();
             Expr right = parseFactor();
