@@ -1,3 +1,3 @@
 package cint.interpreter;
 
-public class Value {}
+public interface Value {}

@@ -1,3 +1,7 @@
 package cint.interpreter;
 
-public class IntVal {}
+import cint.lexer.Token;
+
+public record IntVal(int v) implements Value{
+
+}
