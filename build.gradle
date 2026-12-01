@@ -1,20 +1,40 @@
 
 plugins {
     id 'java'
+    id 'antlr'
     id 'com.diffplug.spotless' version '6.25.0'
 }
 
-group = 'org.example'
-version = '1.0-SNAPSHOT'
+group = 'de.freier.compilerbau'
+version = '0.1.0-SNAPSHOT'
+
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
+    antlr 'org.antlr:antlr4:4.13.2'
+    implementation 'org.antlr:antlr4-runtime:4.13.2'
+
     testImplementation platform('org.junit:junit-bom:6.0.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// ANTLR-Konfiguration
+generateGrammarSource {
+    arguments += [
+            '-visitor',
+            '-no-listener',
+            '-package', 'cexpr.antlr.gen'
+    ]
 }
 
 test {
