@@ -9,17 +9,18 @@ Ausdrücke dürfen geklammert sein
 Nicht geklammerte Ausdrücke werden von links nach rechts gruppiert
 
 ## Grammatik
-grammar Cint
+grammar Cexpr
 
 programm ::= expr EOF
 
-- expr ::= factor (OP factor)*
-- factor ::= NUMBER | '(' expr ')'
+- expr ::= term (('+' |'-') term)\*
+- term ::= atom (('\*' | '/') atom)\* 
+- atom ::= '-' atom | INT | '(' expr ')'
 
-- OP ::= '+'|'-'
-- NUMBER ::= [0-9]+
+- INT ::= [0-9]+
 
 - WS ::= [\t\n\r]+ -> skip
+- COMMENT ::= '//' ~[\r\n]* -> skip
 
 ## Lexer-Spezifikationen (Tokens, Schlüsselwörter, Symbole)
 
